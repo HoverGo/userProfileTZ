@@ -27,7 +27,7 @@ export default function App() {
 
   useEffect(() => {
     writeScenarioToUrl(scenarioId);
-    document.title = `Заявка № ${view.number} — кабинет покупателя`;
+    document.title = `Заявка № ${view.number} - кабинет покупателя`;
   }, [scenarioId, view.number]);
 
   function changeScenario(id: ScenarioId) {

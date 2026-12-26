@@ -86,7 +86,7 @@ function Track({ title, caption, steps, currentIndex }: TrackProps) {
               <div>
                 <p className="track-title">
                   {step.title}
-                  {state === 'current' ? <span className="sr-only"> — текущий этап</span> : null}
+                  {state === 'current' ? <span className="sr-only"> - текущий этап</span> : null}
                 </p>
                 <p className="track-detail">{step.detail}</p>
               </div>

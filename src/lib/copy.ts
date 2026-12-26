@@ -7,7 +7,7 @@ export function statusHeadline(view: OrderView): string {
     case 'matching':
       return `Подбираем товары: готово ${view.matchedCount} из ${view.totalCount}`;
     case 'awaiting_confirmation':
-      return 'Предложение готово — проверьте и подтвердите';
+      return 'Предложение готово - проверьте и подтвердите';
     case 'confirmed':
       return 'Предложение подтверждено, можно оплачивать счёт';
     case 'fulfillment':

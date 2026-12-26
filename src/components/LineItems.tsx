@@ -151,7 +151,7 @@ function LineItem({
               <p className="name-supplier">{item.supplierName}</p>
               {item.supplierSku ? <p className="sku">Артикул {item.supplierSku}</p> : null}
               {!compact && item.namesDiffer ? (
-                <p className="name-link">Название отличается от вашей заявки — это подобранный аналог той же позиции.</p>
+                <p className="name-link">Название отличается от вашей заявки - это подобранный аналог той же позиции.</p>
               ) : null}
             </>
           )}
