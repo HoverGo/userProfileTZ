@@ -22,6 +22,7 @@ function writeScenarioToUrl(id: ScenarioId) {
 
 export default function App() {
   const [scenarioId, setScenarioId] = useState<ScenarioId>(readScenarioFromUrl);
+  const [highlightItemId, setHighlightItemId] = useState<number | null>(null);
   const view = useMemo(() => buildOrderView(scenarioId), [scenarioId]);
 
   useEffect(() => {
@@ -31,7 +32,24 @@ export default function App() {
 
   function changeScenario(id: ScenarioId) {
     setScenarioId(id);
+    setHighlightItemId(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showItems() {
+    document.getElementById('items-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function showPendingItem() {
+    const pending = view.items.find((item) => item.status === 'pending');
+    if (!pending) {
+      showItems();
+      return;
+    }
+    setHighlightItemId(pending.id);
+    window.setTimeout(() => {
+      document.getElementById(`item-${pending.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 0);
   }
 
   return (
@@ -53,11 +71,12 @@ export default function App() {
               view={view}
               onConfirmOffer={() => changeScenario(confirmTarget())}
               onDemoPay={() => changeScenario(paidTarget())}
+              onShowItems={showItems}
             />
-            <LineItems view={view} />
+            <LineItems view={view} highlightItemId={highlightItemId} />
             <PayerDetails view={view} />
           </div>
-          <Summary view={view} />
+          <Summary view={view} onShowPending={showPendingItem} />
         </div>
       </main>
       <footer className="site-footer">

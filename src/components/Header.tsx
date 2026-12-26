@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { OrderView } from '../types';
 
 interface HeaderProps {
@@ -5,6 +6,18 @@ interface HeaderProps {
 }
 
 export function Header({ view }: HeaderProps) {
+  const [copied, setCopied] = useState(false);
+
+  async function copyNumber() {
+    try {
+      await navigator.clipboard.writeText(view.number);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      setCopied(false);
+    }
+  }
+
   return (
     <header className="site-header">
       <div className="wrap header-inner">
@@ -22,6 +35,9 @@ export function Header({ view }: HeaderProps) {
             Заявка <strong>№ {view.number}</strong>
           </p>
           <p>{view.payer.name}</p>
+          <button type="button" className="copy-btn" onClick={copyNumber}>
+            {copied ? 'Номер скопирован' : 'Скопировать номер'}
+          </button>
         </div>
       </div>
     </header>

@@ -158,6 +158,34 @@ a {
   font-size: 14px;
 }
 
+.copy-btn,
+.text-btn,
+.filter-btn {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.copy-btn {
+  margin-top: 6px;
+  padding: 0;
+  color: #e7c27a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.text-btn {
+  padding: 0;
+  color: var(--brand-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.text-btn.is-active {
+  color: var(--amber);
+}
+
 .header-meta strong {
   color: #fff;
 }
@@ -466,6 +494,9 @@ h2 {
 
 .btn:focus-visible,
 .demo-btn:focus-visible,
+.filter-btn:focus-visible,
+.text-btn:focus-visible,
+.copy-btn:focus-visible,
 a:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 2px;
@@ -478,6 +509,85 @@ a:focus-visible {
 
 .next-step .btn {
   margin-top: 8px;
+}
+
+.next-actions {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin-top: 8px;
+}
+
+.check-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: 700;
+}
+
+.check-row input {
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+}
+
+.item-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f4efe6;
+  color: var(--brand);
+  border: 1px solid var(--line);
+}
+
+.filter-btn.is-active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #f7f2ea;
+}
+
+.filter-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.empty-filter,
+.question-note {
+  margin: 0;
+  color: var(--muted);
+}
+
+.item-card.is-highlighted {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.item-card.is-compact .item-names {
+  margin-bottom: 0;
+}
+
+.item-card.is-compact .item-facts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.item-actions {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
 }
 
 .items-section {
@@ -737,7 +847,12 @@ a:focus-visible {
     font-size: 30px;
   }
 
-  .item-facts {
+  .item-facts,
+  .item-card.is-compact .item-facts {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .item-toolbar {
+    display: grid;
   }
 }

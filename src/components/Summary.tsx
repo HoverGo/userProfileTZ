@@ -4,9 +4,10 @@ import type { OrderView } from '../types';
 
 interface SummaryProps {
   view: OrderView;
+  onShowPending: () => void;
 }
 
-export function Summary({ view }: SummaryProps) {
+export function Summary({ view, onShowPending }: SummaryProps) {
   const invoiceHref = `${import.meta.env.BASE_URL}invoice-demo.pdf`;
   const downloadName = `Счёт ${view.invoice.number}.pdf`;
 
@@ -27,7 +28,15 @@ export function Summary({ view }: SummaryProps) {
         </div>
         <div>
           <dt>Без предложения</dt>
-          <dd>{view.pendingCount === 0 ? 'Нет' : formatPositions(view.pendingCount)}</dd>
+          <dd>
+            {view.pendingCount === 0 ? (
+              'Нет'
+            ) : (
+              <button type="button" className="text-btn" onClick={onShowPending}>
+                {formatPositions(view.pendingCount)}
+              </button>
+            )}
+          </dd>
         </div>
         <div>
           <dt>Оплата</dt>
